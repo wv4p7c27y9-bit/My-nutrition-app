@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8e9ed">
+<title>היומן שלי | תזונה</title>
+<style>
+:root{--pink:#d98fa5;--deep:#9d536d;--pale:#f8e9ed;--cream:#fffaf5;--ink:#44343a;--muted:#907d83;--line:#efdae1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff7f5,#f8edf0);font-family:system-ui,-apple-system,"Arial",sans-serif;color:var(--ink)}
+.app{max-width:760px;margin:auto;min-height:100vh;padding:18px 15px 90px}
+header{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 20px}
+.brand{font-size:13px;color:var(--deep);letter-spacing:2px;font-weight:800}.brand strong{display:block;font-size:25px;letter-spacing:0;color:var(--ink)}
+.date{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:9px 12px;border-radius:20px}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+.card{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #9d536d0b}
+.hero{background:linear-gradient(135deg,#f4dce4,#fff7f1);border:1px solid #edcbd6;border-radius:25px;padding:18px;margin-bottom:15px}
+.hero-top{display:flex;justify-content:space-between;align-items:center}.hero small{color:var(--deep)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.stat{background:#ffffffb8;border-radius:16px;padding:12px}.stat b{display:block;font-size:22px;color:var(--deep)}.stat span{font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#f0dce3;border-radius:20px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:var(--pink);border-radius:20px;width:0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;position:sticky;top:0;background:#fff8f6eF;padding:8px 0;z-index:2;backdrop-filter:blur(8px)}
+.tab{border:1px solid var(--line);background:white;color:var(--deep);padding:10px 3px;border-radius:13px;font-size:12px;font-weight:700}
+.tab.active{background:var(--deep);color:white;border-color:var(--deep)}
+.panel{display:none}.panel.active{display:block}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fffdfc;color:var(--ink);font:inherit;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{border:0;border-radius:13px;padding:11px 14px;background:var(--deep);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:var(--pale);color:var(--deep);border:1px solid var(--line)}
+button.ghost{background:#fff;color:var(--deep);border:1px solid var(--line)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #f5e8ec;padding:10px 0;font-size:13px}.item:last-child{border:0}
+.item small{display:block;color:var(--muted);margin-top:3px}
+.pill{font-size:11px;color:var(--deep);background:var(--pale);padding:5px 8px;border-radius:20px;white-space:nowrap}
+.muted{color:var(--muted);font-size:12px}.empty{color:var(--muted);text-align:center;padding:18px;font-size:13px}
+.watercups{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.cup{font-size:23px;background:#f8e9ed;border-radius:10px;padding:7px;border:1px solid var(--line)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{background:#fff7f8;border:1px solid var(--line);border-radius:12px;padding:8px 2px;text-align:center;font-size:11px}.day b{display:block;color:var(--deep);font-size:12px}
+#camera{width:100%;border-radius:15px;background:#222;display:none;margin-top:10px}
+.notice{background:#fff5e9;border:1px solid #f2dfc2;padding:11px;border-radius:13px;color:#795a35;font-size:12px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.tabs{grid-template-columns:repeat(7,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">MY WELLNESS<strong>היומן שלי ♡</strong></div><div class="date" id="today"></div></header>
+<section class="hero">
+ <div class="hero-top"><div><small>ההתקדמות היומית שלך</small><h2 style="margin:4px 0">יום חדש, בחירות טובות</h2></div><span style="font-size:32px">🌸</span></div>
+ <div class="stats">
+  <div class="stat"><b id="calNow">0</b><span>קלוריות שנאכלו</span></div>
+  <div class="stat"><b id="proteinNow">0 ג׳</b><span>חלבון שנאכל</span></div>
+  <div class="stat"><b id="waterNow">0</b><span>כוסות מים</span></div>
+  <div class="stat"><b id="stepsNow">0</b><span>צעדים</span></div>
+ </div>
+ <div style="margin-top:14px;display:flex;justify-content:space-between;font-size:12px"><span>יעד קלורי יומי</span><b><span id="calGoalText">—</span> קל׳</b></div>
+ <div class="progress"><i id="calBar"></i></div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-tab="home">היום</button><button class="tab" data-tab="food">ארוחות</button><button class="tab" data-tab="water">מים וצעדים</button><button class="tab" data-tab="body">מדדים</button><button class="tab" data-tab="workout">אימונים</button><button class="tab" data-tab="week">תפריט שבועי</button><button class="tab" data-tab="scan">סריקה</button>
+</nav>
+<section id="home" class="panel active">
+ <div class="card"><h2>היעדים שלי</h2><div class="row"><div><label>יעד קלוריות ליום</label><input id="goalCal" type="number" min="1" placeholder="למשל 1800"></div><div><label>יעד חלבון (גרם)</label><input id="goalProtein" type="number" min="1" placeholder="למשל 100"></div></div><div class="actions"><button onclick="saveGoals()">שמירת יעדים</button></div><p class="muted">אפשר לעדכן את היעדים בכל עת. אלה יעדי מעקב בלבד, לא המלצה רפואית.</p></div>
+ <div class="card"><h2>סיכום הארוחות</h2><div id="homeMeals" class="empty">עדיין לא הוספת ארוחות להיום.</div></div>
+ <div class="card"><h2>התקדמות קטנה היא גם התקדמות ✨</h2><p class="muted">השתמשי ביומן כדי לזהות הרגלים, לא כדי להעניש את עצמך על יום כזה או אחר.</p></div>
+</section>
+<section id="food" class="panel">
+ <div class="card"><h2>הוספת ארוחה</h2>
+ <label>מה אכלתי?</label><input id="foodName" placeholder="למשל: כריך עם גבינה">
+ <div class="row"><div><label>סוג הארוחה</label><select id="mealType"><option>ארוחת בוקר</option><option>ארוחת צהריים</option><option>ארוחת ערב</option><option>נשנוש</option></select></div><div><label>כמות / הערה</label><input id="foodAmount" placeholder="למשל: 2 פרוסות"></div></div>
+ <div class="row"><div><label>קלוריות</label><input id="foodCal" type="number" min="0" placeholder="0"></div><div><label>חלבון (גרם)</label><input id="foodProtein" type="number" min="0" step=".1" placeholder="0"></div></div>
+ <div class="actions"><button onclick="addFood()">הוספת ליומן</button><button class="secondary" onclick="clearFood()">ניקוי</button></div></div>
+ <div class="card"><h2>מה אכלתי היום</h2><div id="mealList" class="empty">אין עדיין ארוחות.</div></div>
+</section>
+<section id="water" class="panel">
+ <div class="card"><h2>מעקב מים 💧</h2><div style="font-size:28px;color:var(--deep);font-weight:800"><span id="waterCount">0</span> <small style="font-size:13px">כוסות היום</small></div><div class="watercups" id="cups"></div><div class="actions"><button onclick="addWater()">+ הוספת כוס</button><button class="secondary" onclick="removeWater()">הסרת כוס</button></div><label>נפח כוס (מ״ל)</label><input id="cupSize" type="number" value="250" min="1" onchange="saveCup()"><p class="muted" id="waterMl">סה״כ 0 מ״ל</p></div>
+ <div class="card"><h2>צעדים 👟</h2><label>מספר צעדים היום</label><input id="stepsInput" type="number" min="0" placeholder="הזיני את מספר הצעדים"><div class="actions"><button onclick="saveSteps()">שמירת צעדים</button></div></div>
+</section>
+<section id="body" class="panel">
+ <div class="card"><h2>משקל והיקפים</h2><div class="row"><div><label>משקל (ק״ג)</label><input id="weight" type="number" step=".1" placeholder="0.0"></div><div><label>תאריך</label><input id="measureDate" type="date"></div></div><div class="row"><div><label>היקף מותניים (ס״מ)</label><input id="waist" type="number" step=".1"></div><div><label>היקף ירכיים (ס״מ)</label><input id="hips" type="number" step=".1"></div></div><div class="row"><div><label>היקף ירך (ס״מ)</label><input id="thigh" type="number" step=".1"></div><div><label>היקף זרוע (ס״מ)</label><input id="arm" type="number" step=".1"></div></div><div class="actions"><button onclick="addMeasure()">שמירת מדידה</button></div></div>
+ <div class="card"><h2>היסטוריית מדידות</h2><div id="measureList" class="empty">עדיין אין מדידות.</div></div>
+</section>
+<section id="workout" class="panel">
+ <div class="card"><h2>תיעוד אימון</h2><label>סוג האימון</label><select id="workType"><option>אימון כוח</option><option>הליכה</option><option>ריצה</option><option>פילאטיס</option><option>אימון ביתי</option><option>אחר</option></select><div class="row"><div><label>משך (דקות)</label><input id="workMinutes" type="number" min="0"></div><div><label>תאריך</label><input id="workDate" type="date"></div></div><label>הערות</label><textarea id="workNotes" rows="2" placeholder="איך הרגשתי? אילו תרגילים עשיתי?"></textarea><div class="actions"><button onclick="addWorkout()">שמירת אימון</button></div></div>
+ <div class="card"><h2>האימונים שלי</h2><div id="workList" class="empty">עדיין לא תיעדת אימונים.</div></div>
+</section>
+<section id="week" class="panel">
+ <div class="card"><h2>תכנון תפריט שבועי</h2><p class="muted">תכנני מראש רעיונות לארוחות. אפשר לערוך ולשמור בכל יום.</p><div class="week" id="weekDays"></div><label>בחירת יום</label><select id="planDay"><option value="0">ראשון</option><option value="1">שני</option><option value="2">שלישי</option><option value="3">רביעי</option><option value="4">חמישי</option><option value="5">שישי</option><option value="6">שבת</option></select><label>ארוחת בוקר</label><input id="pBreakfast" placeholder="רעיון לארוחת בוקר"><label>ארוחת צהריים</label><input id="pLunch" placeholder="רעיון לארוחת צהריים"><label>ארוחת ערב</label><input id="pDinner" placeholder="רעיון לארוחת ערב"><label>נשנושים / הערות</label><input id="pSnack" placeholder="נשנושים או הכנות מראש"><div class="actions"><button onclick="savePlan()">שמירת היום</button></div></div>
+</section>
+<section id="scan" class="panel">
+ <div class="card"><h2>סריקת מוצר מזון 📷</h2><p class="muted">השתמשי במצלמה לסריקת ברקוד. ננסה למצוא את פרטי המוצר במאגר Open Food Facts החינמי.</p><div class="actions"><button onclick="startScan()">פתיחת מצלמה וסריקה</button><button class="secondary" onclick="stopScan()">עצירה</button></div><video id="camera" playsinline></video><div id="scanStatus" class="muted" style="margin-top:10px">הסריקה דורשת אישור מצלמה וחיבור לאינטרנט. בחלק מהדפדפנים נדרשת פתיחה דרך HTTPS.</div><div id="scanResult"></div>
+ <hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>אפשר גם להזין ברקוד ידנית</h3><label>מספר ברקוד</label><input id="barcode" inputmode="numeric" placeholder="הקלידי את המספר שעל המוצר"><div class="actions"><button onclick="lookupBarcode()">חיפוש מוצר</button></div></div>
+ <div class="notice">הנתונים התזונתיים במאגר עשויים להיות חסרים או שגויים. בדקי תמיד מול התווית שעל האריזה לפני הוספה ליומן.</div>
+</section>
+<footer>הנתונים נשמרים במכשיר ובדפדפן הזה בלבד ♡ אין צורך בחשבון.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const key='myWellnessHebrew_v1';
+let db={foods:[],water:{},steps:{},measures:[],workouts:[],plans:{},goals:{cal:1800,protein:100},cup:250};
+try{db={...db,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
+const today=()=>new Date().toISOString().slice(0,10);
+const dayKey=today();
+function save(){localStorage.setItem(key,JSON.stringify(db));render()}
+function dateLabel(d){return new Date(d+'T12:00:00').toLocaleDateString('he-IL',{day:'numeric',month:'short'})}
+$('today').textContent=new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
+$('measureDate').value=dayKey;$('workDate').value=dayKey;
+$('goalCal').value=db.goals.cal||'';$('goalProtein').value=db.goals.protein||'';$('cupSize').value=db.cup||250;
+function todayFoods(){return db.foods.filter(x=>x.date===dayKey)}
+function totals(){return todayFoods().reduce((a,x)=>({cal:a.cal+Number(x.cal||0),protein:a.protein+Number(x.protein||0)}),{cal:0,protein:0})}
+function render(){
+ const t=totals(),w=db.water[dayKey]||0,s=db.steps[dayKey]||0;
+ $('calNow').textContent=Math.round(t.cal);$('proteinNow').textContent=t.protein.toFixed(1).replace(/\.0$/,'')+' ג׳';$('waterNow').textContent=w;$('stepsNow').textContent=s.toLocaleString('he-IL');
+ $('calGoalText').textContent=db.goals.cal||'—';$('calBar').style.width=Math.min(100,(t.cal/(db.goals.cal||1))*100)+'%';
+ $('waterCount').textContent=w;$('waterMl').textContent='סה״כ '+(w*(db.cup||250))+' מ״ל';
+ $('cups').innerHTML=Array.from({length:Math.min(w,16)},()=>'<span class="cup">💧</span>').join('')+(w>16?`<span class="pill">+${w-16}</span>`:'');
+ $('stepsInput').value=s;
+ $('mealList').innerHTML=todayFoods().length?todayFoods().map((x,i)=>`<div class="item"><div><b>${esc(x.name)}</b><small>${esc(x.type)} · ${esc(x.amount||'')}</small></div><span class="pill">${x.cal} קל׳ · ${x.protein} ג׳</span><button class="ghost" onclick="deleteFood('${x.id}')">✕</button></div>`).join(''):'<div class="empty">אין עדיין ארוחות.</div>';
+ $('homeMeals').innerHTML=todayFoods().length?`נרשמו ${todayFoods().length} פריטים · ${Math.round(t.cal)} קלוריות · ${t.protein.toFixed(1)} גרם חלבון`:'עדיין לא הוספת ארוחות להיום.';
+ $('measureList').innerHTML=db.measures.length?db.measures.slice().reverse().map(x=>`<div class="item"><div><b>${dateLabel(x.date)}</b><small>משקל: ${x.weight||'—'} ק״ג · מותניים: ${x.waist||'—'} · ירכיים: ${x.hips||'—'} · ירך: ${x.thigh||'—'} · זרוע: ${x.arm||'—'} ס״מ</small></div></div>`).join(''):'<div class="empty">עדיין אין מדידות.</div>';
+ $('workList').innerHTML=db.workouts.length?db.workouts.slice().reverse().map(x=>`<div class="item"><div><b>${esc(x.type)} · ${x.minutes||0} דקות</b><small>${dateLabel(x.date)} ${esc(x.notes||'')}</small></div></div>`).join(''):'<div class="empty">עדיין לא תיעדת אימונים.</div>';
+ $('weekDays').innerHTML=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'].map((d,i)=>`<div class="day"><b>${d}</b>${db.plans[i]?'✓':'—'}</div>`).join('');
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')}));
+function saveGoals(){db.goals={cal:Number($('goalCal').value)||1800,protein:Number($('goalProtein').value)||100};save()}
+function addFood(){let name=$('foodName').value.trim(),cal=Number($('foodCal').value),protein=Number($('foodProtein').value);if(!name||$('foodCal').value===''||$('foodProtein').value===''){alert('מלאי שם מזון, קלוריות וחלבון');return}db.foods.push({id:Date.now().toString(),date:dayKey,name,type:$('mealType').value,amount:$('foodAmount').value,cal,protein});clearFood();save()}
+function clearFood(){['foodName','foodAmount','foodCal','foodProtein'].forEach(x=>$(x).value='')}
+function deleteFood(id){db.foods=db.foods.filter(x=>x.id!==id);save()}
+function addWater(){db.water[dayKey]=(db.water[dayKey]||0)+1;save()}
+function removeWater(){db.water[dayKey]=Math.max(0,(db.water[dayKey]||0)-1);save()}
+function saveCup(){db.cup=Math.max(1,Number($('cupSize').value)||250);save()}
+function saveSteps(){db.steps[dayKey]=Math.max(0,Number($('stepsInput').value)||0);save()}
+function addMeasure(){let x={date:$('measureDate').value||dayKey};['weight','waist','hips','thigh','arm'].forEach(k=>x[k]=$(k).value);if(!x.weight&&!x.waist&&!x.hips&&!x.thigh&&!x.arm){alert('הזיני לפחות מדד אחד');return}db.measures.push(x);save()}
+function addWorkout(){db.workouts.push({type:$('workType').value,minutes:Number($('workMinutes').value)||0,date:$('workDate').value||dayKey,notes:$('workNotes').value});$('workMinutes').value='';$('workNotes').value='';save()}
+function savePlan(){db.plans[$('planDay').value]={b:$('pBreakfast').value,l:$('pLunch').value,d:$('pDinner').value,s:$('pSnack').value};save();alert('התכנון נשמר 🌸')}
+$('planDay').addEventListener('change',loadPlan);
+function loadPlan(){let p=db.plans[$('planDay').value]||{};$('pBreakfast').value=p.b||'';$('pLunch').value=p.l||'';$('pDinner').value=p.d||'';$('pSnack').value=p.s||''}
+let stream=null,scanTimer=null;
+async function startScan(){if(!('BarcodeDetector'in window)){ $('scanStatus').textContent='הדפדפן הזה לא תומך בסריקת ברקוד אוטומטית. אפשר להזין את המספר ידנית למטה.';return}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});$('camera').srcObject=stream;$('camera').style.display='block';await $('camera').play();const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});$('scanStatus').textContent='כווני את המצלמה אל הברקוד…';scanTimer=setInterval(async()=>{try{let codes=await detector.detect($('camera'));if(codes.length){$('barcode').value=codes[0].rawValue;stopScan();lookupBarcode()}}catch(e){}},500)}catch(e){$('scanStatus').textContent='לא ניתן לפתוח מצלמה. בדקי הרשאות מצלמה ונסי שוב, או הזיני ברקוד ידנית.'}}
+function stopScan(){if(scanTimer)clearInterval(scanTimer);scanTimer=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('camera').style.display='none'}
+async function lookupBarcode(){let code=$('barcode').value.trim();if(!/^[0-9]{8,14}$/.test(code)){alert('הזיני מספר ברקוד תקין');return}$('scanStatus').textContent='מחפשת מוצר…';$('scanResult').innerHTML='';try{let r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json');let j=await r.json();if(j.status!==1)throw new Error('not found');let p=j.product,n=p.product_name_he||p.product_name||'מוצר ללא שם',k=p.nutriments||{},cal=Number(k['energy-kcal_100g']??(Number(k['energy_100g']||0)/4.184)||0),protein=Number(k.proteins_100g||0);$('scanStatus').textContent='נמצא מוצר במאגר. הערכים הם בדרך כלל ל-100 גרם.';$('scanResult').innerHTML=`<div class="card"><b>${esc(n)}</b><p class="muted">${esc(p.brands||'')}</p><div class="stats"><div class="stat"><b>${Math.round(cal)}</b><span>קלוריות ל-100 גרם</span></div><div class="stat"><b>${protein.toFixed(1)} ג׳</b><span>חלבון ל-100 גרם</span></div></div><label>כמות שאכלתי (גרם)</label><input id="scanGrams" type="number" value="100" min="1"><div class="actions"><button onclick="addScanned('${esc(n).replace(/'/g,'&#39;')}',${cal},${protein})">הוספה ליומן</button></div><p class="muted">נאמת מול תווית המוצר לפני שימוש.</p></div>`}catch(e){$('scanStatus').textContent='לא מצאתי את המוצר. ייתכן שהוא לא קיים במאגר או שאין חיבור לאינטרנט.'}}
+function addScanned(name,cal,protein){let g=Number($('scanGrams').value)||100;db.foods.push({id:Date.now().toString(),date:dayKey,name,type:'נשנוש',amount:g+' גרם',cal:Math.round(cal*g/100),protein:Math.round(protein*g/100*10)/10});save();document.querySelector('[data-tab="food"]').click()}
+render();loadPlan();
+</script>
+</body></html>
